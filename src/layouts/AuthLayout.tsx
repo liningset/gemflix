@@ -1,4 +1,4 @@
-import Header from "@/features/header/Header";
+import Header from "@/features/header/components/Header";
 import collage from "@/assets/movies-collage.png";
 import { Outlet } from "react-router";
 
@@ -10,7 +10,7 @@ const AuthLayout = () => {
         src={collage}
         alt="movies collage"
       />
-      <div className="absolute inset-0 bg-[rgba(0,0,0,0.5)]"></div>
+      <div className="absolute inset-0 bg-overlay-500"></div>
       <Header />
       <Outlet />
     </main>

@@ -1,5 +1,5 @@
 import { Outlet } from "react-router";
-import Header from "@/features/header/Header";
+import Header from "@/features/header/components/Header";
 
 const MainLayout = () => {
   return (
