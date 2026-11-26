@@ -1,3 +1,5 @@
+import LoginForm from "@/features/auth/components/LoginForm";
+import SignupForm from "@/features/auth/components/SignupForm";
 import AuthLayout from "@/layouts/AuthLayout";
 import MainLayout from "@/layouts/MainLayout";
 import { createBrowserRouter, Navigate } from "react-router";
@@ -16,8 +18,8 @@ const router = createBrowserRouter([
     element: <AuthLayout />,
     children: [
       { index: true, element: <Navigate to="/login" replace /> },
-      { path: "login", element: null },
-      { path: "signup", element: null },
+      { path: "login", element: <LoginForm /> },
+      { path: "signup", element: <SignupForm /> },
     ],
   },
 ]);

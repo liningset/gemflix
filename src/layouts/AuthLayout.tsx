@@ -4,13 +4,13 @@ import { Outlet } from "react-router";
 
 const AuthLayout = () => {
   return (
-    <main className="w-screen h-screen relative">
+    <main className="w-screen h-screen relative flex justify-center items-center">
       <img
-        className="absolute w-full h-full object-cover object-center"
+        className="absolute -z-10 w-full h-full object-cover object-center"
         src={collage}
         alt="movies collage"
       />
-      <div className="absolute inset-0 bg-overlay-500"></div>
+      <div className="absolute -z-10 inset-0 bg-overlay-500"></div>
       <Header />
       <Outlet />
     </main>

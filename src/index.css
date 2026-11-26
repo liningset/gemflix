@@ -17,7 +17,8 @@
   --color-background-700-op: rgba(60, 65, 77, 0.6);
   --color-background-500-op: rgba(80, 87, 104, 0.6);
 
-  --color-accent-red: #e50914;
+  --color-accent-red-900: #e50914;
+  --color-accent-red-500: #e2323b;
   --color-heading: #f4f4f4;
   --color-paragraph: #cacaca;
 
