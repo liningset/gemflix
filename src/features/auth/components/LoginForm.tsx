@@ -1,5 +1,5 @@
 import { FormProvider, useForm } from "react-hook-form";
-import FormField from "./FormField";
+import Field from "./Field";
 import CTAButton from "@/components/CTAButton";
 import { loginSchema, type LoginType } from "../schemas";
 import { Link } from "react-router";
@@ -21,15 +21,12 @@ const LoginForm = () => {
         onSubmit={methods.handleSubmit(onSubmit, (errors) =>
           console.log("validation errors: ", errors),
         )}
-        className="bg-overlay-700 rounded-xl px-6 py-10  flex flex-col gap-6 w-[90vw] max-w-100 text-paragraph"
+        className="bg-overlay-700 overflow-hidden rounded-xl px-6 py-10  flex flex-col gap-6 w-[90vw] max-w-100 text-paragraph"
       >
         <h1 className="font-bold text-2xl text-heading">Log in</h1>
         <div className="w-full flex flex-col gap-4">
-          <FormField registration={methods.register("username")} type="text" />
-          <FormField
-            registration={methods.register("password")}
-            type="password"
-          />
+          <Field registration={methods.register("username")} type="text" />
+          <Field registration={methods.register("password")} type="password" />
         </div>
         <CTAButton
           className="bg-accent-red-900 hover:bg-accent-red-500"
