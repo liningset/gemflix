@@ -1,5 +1,5 @@
 import Header from "@/features/header/components/Header";
-import collage from "@/assets/movies-collage.png";
+import collage from "@/assets/movies-collage.webp";
 import { Outlet } from "react-router";
 
 const AuthLayout = () => {
