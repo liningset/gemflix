@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 const LoginForm = () => {
   const methods = useForm<LoginType>({
-    defaultValues: { username: "", password: "" },
+    defaultValues: { "email-address": "", password: "" },
     resolver: zodResolver(loginSchema),
   });
 
@@ -25,7 +25,10 @@ const LoginForm = () => {
       >
         <h1 className="font-bold text-2xl text-heading">Log in</h1>
         <div className="w-full flex flex-col gap-4">
-          <Field registration={methods.register("username")} type="text" />
+          <Field
+            registration={methods.register("email-address")}
+            type="email"
+          />
           <Field registration={methods.register("password")} type="password" />
         </div>
         <CTAButton

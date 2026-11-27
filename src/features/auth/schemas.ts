@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const loginSchema = z.object({
-  username: z.string().min(1, "Username cannot be empty"),
+  "email-address": z.email(),
   password: z
     .string()
     .min(8, "Password must be at least 8 characters long")
