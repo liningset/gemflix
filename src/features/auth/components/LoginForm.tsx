@@ -4,6 +4,8 @@ import CTAButton from "@/components/CTAButton";
 import { loginSchema, type LoginType } from "../schemas";
 import { Link } from "react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
+import useLogin from "../hooks/useLogin";
+import ErrorSpan from "./ErrorSpan";
 
 const LoginForm = () => {
   const methods = useForm<LoginType>({
@@ -11,8 +13,11 @@ const LoginForm = () => {
     resolver: zodResolver(loginSchema),
   });
 
-  const onSubmit = () => {
-    console.log("submitted");
+  const login = useLogin();
+
+  const onSubmit = (data: LoginType) => {
+    const creds = { email: data["email-address"], password: data.password };
+    login.send(creds);
   };
 
   return (
@@ -43,6 +48,9 @@ const LoginForm = () => {
             Sign up now
           </Link>
         </span>
+        <ErrorSpan condition={Boolean(login.globalError)}>
+          {login.globalError?.message ?? ""}
+        </ErrorSpan>
       </form>
     </FormProvider>
   );

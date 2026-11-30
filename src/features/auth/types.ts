@@ -5,3 +5,5 @@ export type FieldProps = {
   registration: UseFormRegisterReturn<FieldPath<LoginType | SignupType>>;
   type: string;
 };
+
+export type CustomAuthError = { message: string };

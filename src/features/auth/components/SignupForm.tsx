@@ -4,6 +4,8 @@ import CTAButton from "@/components/CTAButton";
 import { signupSchema, type SignupType } from "../schemas";
 import { Link } from "react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
+import useSignup from "../hooks/useSignup";
+import ErrorSpan from "./ErrorSpan";
 
 const SignupForm = () => {
   const methods = useForm<SignupType>({
@@ -14,12 +16,11 @@ const SignupForm = () => {
     },
     resolver: zodResolver(signupSchema),
   });
+  const signup = useSignup();
 
-  const onSubmit = async () => {
-    console.log("submitted");
-    // const creds = { email: data["email-address"], password: data.password };
-    // const signupResponse = await supabase.auth.signUp(creds);
-    // console.log("supabase signup: ", signupResponse);
+  const onSubmit = async (data: SignupType) => {
+    const creds = { email: data["email-address"], password: data.password };
+    signup.send(creds);
   };
 
   return (
@@ -28,7 +29,7 @@ const SignupForm = () => {
         onSubmit={methods.handleSubmit(onSubmit, (error) =>
           console.log("onError: ", error),
         )}
-        className="bg-overlay-700 overflow-hidden rounded-xl px-6 py-10 flex flex-col gap-6 w-[90vw] max-w-100 text-paragraph"
+        className="relative bg-overlay-700 overflow-hidden rounded-xl px-6 py-10 flex flex-col gap-6 w-[90vw] max-w-100 text-paragraph"
       >
         <h1 className="font-bold text-2xl text-heading">Sign up</h1>
         <div className="w-full flex flex-col gap-4">
@@ -54,6 +55,9 @@ const SignupForm = () => {
             Log in
           </Link>
         </span>
+        <ErrorSpan condition={Boolean(signup.globalError)}>
+          {signup.globalError?.message ?? ""}
+        </ErrorSpan>
       </form>
     </FormProvider>
   );

@@ -8,6 +8,7 @@ import {
   type FieldPath,
 } from "react-hook-form";
 import type { LoginType, SignupType } from "../schemas";
+import ErrorSpan from "./ErrorSpan";
 
 const Field = ({ registration, type }: FieldProps) => {
   //subscribing to form state updates
@@ -56,15 +57,9 @@ const Field = ({ registration, type }: FieldProps) => {
         }}
         onFocusCapture={() => setFocused(true)}
       />
-      <span
-        role="status"
-        className={cn(
-          "block -translate-x-full opacity-0 transition-[translate,opacity] pointer-events-none duration-300 text-accent-red-500 font-semibold text-xs italic",
-          invalid && error?.message && "translate-x-0 opacity-100",
-        )}
-      >
-        {error?.message}
-      </span>
+      <ErrorSpan condition={Boolean(invalid && error?.message)}>
+        {error?.message ?? ""}
+      </ErrorSpan>
     </div>
   );
 };
