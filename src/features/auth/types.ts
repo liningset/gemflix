@@ -7,3 +7,5 @@ export type FieldProps = {
 };
 
 export type CustomAuthError = { message: string };
+
+export type AuthState = "loading" | "authenticated" | "unauthenticated";

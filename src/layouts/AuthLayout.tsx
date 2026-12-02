@@ -1,10 +1,10 @@
 import Header from "@/features/header/components/Header";
 import collage from "@/assets/movies-collage.webp";
 import { Outlet } from "react-router";
-import useAuthStateListener from "@/hooks/useAuthStateListener";
+import useAuthRedirect from "@/hooks/useAuthRedirect";
 
 const AuthLayout = () => {
-  useAuthStateListener();
+  useAuthRedirect();
   return (
     <main className="w-screen h-screen relative flex justify-center items-center">
       <img

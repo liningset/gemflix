@@ -1,6 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-
-type AuthState = "loading" | "authenticated" | "unauthenticated";
+import { type AuthState } from "./types";
 
 const initialState: { authState: AuthState } = {
   authState: "loading",

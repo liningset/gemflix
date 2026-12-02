@@ -1,12 +1,12 @@
 import { Outlet } from "react-router";
 import Header from "@/features/header/components/Header";
-import useAuthStateListener from "@/hooks/useAuthStateListener";
+import useAuthRedirect from "@/hooks/useAuthRedirect";
 
 const MainLayout = () => {
-  useAuthStateListener();
+  useAuthRedirect();
 
   return (
-    <main>
+    <main className="bg-background-900 h-screen">
       <Header />
       <Outlet />
     </main>
