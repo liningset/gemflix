@@ -8,8 +8,6 @@ const Header = () => {
     (store) => store.auth.authState === "authenticated",
   );
 
-  // console.log("header rerendered");
-
   return (
     <header className="fixed top-0 left-0 w-full z-20 flex justify-center bg-linear-[180deg,black,transparent]">
       <div className="w-page-width py-4 flex flex-wrap items-center">

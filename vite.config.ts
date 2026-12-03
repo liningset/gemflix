@@ -10,6 +10,6 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
-    setupFiles: "./src/test/test.ts",
+    setupFiles: ["./src/test/test.ts", "./src/test/mocks/auth.ts"],
   },
 });
