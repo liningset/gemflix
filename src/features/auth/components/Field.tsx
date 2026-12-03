@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { FieldProps } from "../types";
 import { cn } from "@/libs/utils";
 import {
@@ -12,7 +12,6 @@ import ErrorSpan from "./ErrorSpan";
 
 const Field = ({ registration, type }: FieldProps) => {
   //subscribing to form state updates
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { errors } = useFormState();
 
   const identifier: string = registration.name;
@@ -20,6 +19,8 @@ const Field = ({ registration, type }: FieldProps) => {
 
   const { getFieldState } = useFormContext();
   const { invalid, error } = getFieldState(identifier);
+
+  const errorSpanId = useId();
 
   //subscribing to form value updates
   const value = useWatch<LoginType | SignupType>({
@@ -51,13 +52,18 @@ const Field = ({ registration, type }: FieldProps) => {
           invalid && error?.message && "border-accent-red-500",
         )}
         type={type}
+        aria-invalid={Boolean(invalid && error?.message)}
+        aria-describedby={errorSpanId}
         onBlur={(e) => {
           registration.onBlur(e);
           setFocused(false);
         }}
         onFocusCapture={() => setFocused(true)}
       />
-      <ErrorSpan condition={Boolean(invalid && error?.message)}>
+      <ErrorSpan
+        condition={Boolean(invalid && error?.message)}
+        id={errorSpanId}
+      >
         {error?.message ?? ""}
       </ErrorSpan>
     </div>
