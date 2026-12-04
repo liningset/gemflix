@@ -7,6 +7,7 @@ import store from "./store";
 import AuthLoadingPage from "@/pages/AuthLoadingPage";
 import type { AuthState } from "@/features/auth/types";
 import { allowRoute } from "@/libs/utils";
+import BrowsePage from "@/pages/BrowsePage";
 
 const redirectIf = (request: Request, state: AuthState) => {
   const authStateRedux = store.getState().auth.authState;
@@ -27,7 +28,7 @@ const router = createBrowserRouter([
     element: <MainLayout />,
     middleware: [({ request }) => redirectIf(request, "unauthenticated")],
     children: [
-      { path: "browse", element: null },
+      { path: "browse", element: <BrowsePage /> },
       { path: "search", element: null },
     ],
   },
