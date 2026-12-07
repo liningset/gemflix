@@ -27,8 +27,8 @@ const AuthLoadingPage = () => {
   }, [authState, navigate]);
 
   return (
-    <div className="min-h-screen w-full flex justify-center items-center bg-background-900">
-      Loading...
+    <div className="min-h-screen w-full text-heading text-3xl flex justify-center items-center bg-background-900">
+      Cheking authentication...
     </div>
   );
 };

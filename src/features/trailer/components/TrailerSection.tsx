@@ -1,13 +1,33 @@
+import useEmbeddedPlayer from "../hooks/useEmbeddedPlayer";
 import usePromotedMovie from "../hooks/usePromotedMovie";
 import Info from "./Info";
-import TrailerEmbed from "./TrailerEmbed";
+import TrailerFallback from "./TrailerFallback";
+import TrailerPlayer from "./TrailerPlayer";
 
 const TrailerSection = () => {
   const { movie, trailer } = usePromotedMovie();
+  const { iframeRef, muted, started, toggleMute, onIframeLoaded } =
+    useEmbeddedPlayer();
+
   return (
-    <section className="relative min-h-screen bg-blue-200 flex items-center justify-center">
-      {trailer && <TrailerEmbed embedKey={trailer?.key} />}
-      {movie && <Info title={movie?.title} overview={movie?.overview} />}
+    <section className="relative min-h-screen bg-black flex items-center justify-center">
+      {trailer && (
+        <TrailerPlayer
+          embedKey={trailer?.key}
+          iframeRef={iframeRef}
+          onIframeLoaded={onIframeLoaded}
+        />
+      )}
+      {!started && <TrailerFallback id={movie?.id} />}
+      {movie && (
+        <Info
+          title={movie?.title}
+          overview={movie?.overview}
+          toggleMute={toggleMute}
+          muted={muted}
+          started={started}
+        />
+      )}
       <div className="absolute bottom-0 left-0 right-0 h-[10vh] bg-linear-180 from-transparent to-background-900"></div>
       <div className="absolute inset-0 bg-linear-90 from-background-900 to-transparent"></div>
     </section>

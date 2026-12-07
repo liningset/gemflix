@@ -7,7 +7,7 @@ const usePromotedMovie = () => {
     queryFn: getTrendingMovies,
   });
 
-  const movie = movies.data?.results[0];
+  const movie = movies.data?.results[3];
 
   const trailers = useQuery({
     queryKey: ["movies", "trailers"],
@@ -15,7 +15,9 @@ const usePromotedMovie = () => {
     enabled: !!movie,
   });
 
-  const trailer = trailers.data?.results?.find((vid) => vid.type === "Trailer");
+  let trailer = trailers.data?.results?.find((vid) => vid.type === "Trailer");
+  if (!trailer)
+    trailer = trailers.data?.results?.find((vid) => vid.type === "Teaser");
 
   return { movie, trailer };
 };
