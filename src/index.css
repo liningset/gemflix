@@ -31,6 +31,7 @@
   --default-font-family: var(--font-main);
 
   --container-page-width: min(90%, 1400px);
+  --spacing-page-offset: max(5%, calc((100vw - 1400px) / 2));
 }
 
 @layer base {

@@ -7,7 +7,7 @@ const TrailerPlayer = ({
 }: TrailerPlayerProps) => {
   const options = {
     controls: "0",
-    autoplay: "1",
+    autoplay: "0",
     playlist: embedKey,
     mute: "1",
     loop: "1",

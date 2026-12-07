@@ -7,7 +7,7 @@ const usePromotedMovie = () => {
     queryFn: getTrendingMovies,
   });
 
-  const movie = movies.data?.results[3];
+  const movie = movies.data?.results[0];
 
   const trailers = useQuery({
     queryKey: ["movies", "trailers"],

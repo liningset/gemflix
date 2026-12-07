@@ -14,3 +14,7 @@ export const allowRoute = (route: string, authState: AuthState) => {
   if (authState === "unauthenticated") return guestRoutes.includes(route);
   return null;
 };
+
+export const constructImgUrl = (width: string, path: string) => {
+  return `https://image.tmdb.org/t/p/${width}/${path}`;
+};
