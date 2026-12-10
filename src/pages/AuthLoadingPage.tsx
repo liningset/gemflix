@@ -2,6 +2,7 @@ import useAppSelector from "@/hooks/useAppSelector";
 import { useNavigate } from "react-router";
 import { allowRoute } from "@/libs/utils";
 import { useEffect } from "react";
+import LoadingSpinner from "@/components/LoadingSpinner";
 
 const AuthLoadingPage = () => {
   const authState = useAppSelector((store) => store.auth.authState);
@@ -27,8 +28,9 @@ const AuthLoadingPage = () => {
   }, [authState, navigate]);
 
   return (
-    <div className="min-h-screen w-full text-heading text-3xl flex justify-center items-center bg-background-900">
-      Cheking authentication...
+    <div className="min-h-screen w-full flex-wrap text-heading text-2xl flex justify-center gap-4 items-center bg-background-900">
+      <LoadingSpinner />
+      <h1>Loading</h1>
     </div>
   );
 };
