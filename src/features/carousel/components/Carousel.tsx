@@ -5,8 +5,13 @@ import CardsList from "./CardsList";
 const Carousel = ({ type }: CarouselProps) => {
   const current = movieListTypes[type];
   return (
-    <div className="ms-page-offset mx-auto">
-      <h3 className="text-2xl font-heading mbe-4">{current.title}</h3>
+    <div
+      className="-mt-16"
+      onScroll={(e) => (e.currentTarget.style.marginInlineStart = "0")}
+    >
+      <h3 className="ms-page-offset z-10  text-2xl font-heading mbe-4">
+        {current.title}
+      </h3>
       <CardsList fn={current.fn} queryKey={current.queryKey} />
     </div>
   );

@@ -17,5 +17,5 @@ export const getUpcomingMovies = async () => {
 };
 
 export const getTrendingMovies = async () => {
-  return tmdb.trending.trending("movie", "day");
+  return tmdb.trending.trending("movie", "week");
 };

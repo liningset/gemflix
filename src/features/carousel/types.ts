@@ -1,3 +1,4 @@
+import type { RefObject } from "react";
 import type {
   Movie,
   MoviesPlayingNow,
@@ -24,4 +25,14 @@ export type CardsListProps = {
 
 export type CardProps = {
   data: Movie;
+};
+
+export type HoveredCardProps = Pick<
+  Movie,
+  "poster_path" | "title" | "overview"
+>;
+
+export type ScrollButtonProps = {
+  direction: "left" | "right";
+  scrollElementRef: RefObject<HTMLDivElement | null>;
 };

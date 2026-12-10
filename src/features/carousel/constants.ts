@@ -13,7 +13,7 @@ export const movieListTypes = {
     queryKey: ["movies", "popular"],
   },
   upcoming: {
-    title: "Upcoming",
+    title: "Upcoming In Theatres",
     fn: getUpcomingMovies,
     queryKey: ["movies", "upcoming"],
   },
@@ -23,7 +23,7 @@ export const movieListTypes = {
     queryKey: ["movies", "nowPlaying"],
   },
   trending: {
-    title: "Trending",
+    title: "Trending This Week",
     fn: getTrendingMovies,
     queryKey: ["movies", "trending"],
   },
