@@ -12,14 +12,15 @@ export type CarouselProps = {
   type: "popular" | "upcoming" | "nowPlaying" | "trending" | "topRated";
 };
 
+export type ApiResponseData =
+  | PopularMovies
+  | UpcomingMovies
+  | MoviesPlayingNow
+  | TrendingResults<"movie">
+  | TopRatedMovies;
+
 export type CardsListProps = {
-  fn: () => Promise<
-    | PopularMovies
-    | UpcomingMovies
-    | MoviesPlayingNow
-    | TrendingResults<"movie">
-    | TopRatedMovies
-  >;
+  fn: () => Promise<ApiResponseData>;
   queryKey: string[];
 };
 

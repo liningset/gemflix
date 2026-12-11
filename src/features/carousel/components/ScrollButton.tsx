@@ -7,7 +7,7 @@ const ScrollButton = ({ direction, scrollElementRef }: ScrollButtonProps) => {
     <div
       onClick={() => {
         scrollElementRef.current?.scrollBy({
-          left: direction === "right" ? 300 : -400,
+          left: direction === "right" ? 400 : -400,
           top: 0,
           behavior: "smooth",
         });
@@ -17,7 +17,6 @@ const ScrollButton = ({ direction, scrollElementRef }: ScrollButtonProps) => {
         direction === "right" && "right-0 -bg-linear-90",
         direction === "left" && "left-0 bg-linear-90",
       )}
-      data-scrolls-to={direction}
     >
       {direction === "right" ? <ChevronRight /> : <ChevronLeft />}
     </div>
