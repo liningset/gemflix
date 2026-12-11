@@ -1,21 +1,21 @@
 import { tmdb } from "@/libs/tmdb";
 
-export const getNowPlayingMovies = async () => {
-  return await tmdb.movies.nowPlaying();
+export const getNowPlayingMovies = async (page = 1) => {
+  return await tmdb.movies.nowPlaying({ page });
 };
 
-export const getTopRatedMovies = async () => {
-  return await tmdb.movies.topRated();
+export const getTopRatedMovies = async (page = 1) => {
+  return await tmdb.movies.topRated({ page });
 };
 
-export const getPopularMovies = async () => {
-  return await tmdb.movies.popular();
+export const getPopularMovies = async (page = 1) => {
+  return await tmdb.movies.popular({ page });
 };
 
-export const getUpcomingMovies = async () => {
-  return await tmdb.movies.upcoming();
+export const getUpcomingMovies = async (page = 1) => {
+  return await tmdb.movies.upcoming({ page });
 };
 
-export const getTrendingMovies = async () => {
-  return tmdb.trending.trending("movie", "week");
+export const getTrendingMovies = async (page = 1) => {
+  return tmdb.trending.trending("movie", "week", { page });
 };

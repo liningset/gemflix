@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import type { ApiResponseData } from "../types";
+import type { InfiniteData } from "@tanstack/react-query";
 
-const useScrollObserver = (data: ApiResponseData | undefined) => {
+const useScrollObserver = (
+  data: InfiniteData<ApiResponseData, unknown> | undefined,
+) => {
   const scrollElementRef = useRef<HTMLDivElement>(null);
   const [enableScroll, setEnableScroll] = useState({
     left: false,
