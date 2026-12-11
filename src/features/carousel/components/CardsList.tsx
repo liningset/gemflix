@@ -3,11 +3,19 @@ import type { CardsListProps } from "../types";
 import Card from "./Card";
 import ScrollButton from "./ScrollButton";
 import useScrollObserver from "../hooks/useScrollObserver";
+import CardSkeletonList from "./CardSkeletonList";
 
 const CardsList = ({ fn, queryKey }: CardsListProps) => {
-  const { data } = useQuery({ queryKey, queryFn: fn });
+  const { data, isPending } = useQuery({ queryKey, queryFn: fn });
   //Reinitialize the observer when data argument changes
   const { scrollElementRef, enableScroll } = useScrollObserver(data);
+
+  if (isPending)
+    return (
+      <div className="scrollbar-none ps-page-offset pe-page-offset w-full pbe-16 overflow-x-auto">
+        <CardSkeletonList length={8} />
+      </div>
+    );
 
   return (
     <div className="w-full relative -mt-16">
@@ -21,6 +29,7 @@ const CardsList = ({ fn, queryKey }: CardsListProps) => {
         {data?.results.map((result) => {
           return <Card data={result} key={result.id} />;
         })}
+        <CardSkeletonList length={3} />
       </div>
 
       {enableScroll.left && (

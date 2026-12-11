@@ -37,6 +37,8 @@
   --spacing-page-offset: max(5%, calc((100vw - 1400px) / 2));
 
   --shadow-card: 0px 0px 1rem 8px;
+
+  --container-card-poster: 185px;
 }
 
 @layer base {

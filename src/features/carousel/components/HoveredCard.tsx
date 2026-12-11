@@ -7,7 +7,7 @@ const HoveredCard = ({ poster_path, title, overview }: HoveredCardProps) => {
     <div
       className={cn(
         "absolute left-1/2 top-0 z-10 -translate-x-1/2",
-        `shadow-card shadow-black-op origin-top rounded-lg overflow-hidden ease-in-out transition-all duration-100 flex-col gap-2 bg-heading text-background-900 w-[calc(185px*1.25)]`,
+        `shadow-card shadow-black-op origin-top rounded-lg overflow-hidden ease-in-out transition-all duration-100 flex-col gap-2 bg-heading text-background-900 w-[calc(var(--container-card-poster)*1.25)] scale-110`,
         "opacity-0 scale-75",
         "group-hover:flex group-hover:opacity-100 group-hover:scale-100 group-hover:-top-2",
       )}
