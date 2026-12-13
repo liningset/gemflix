@@ -9,7 +9,7 @@ const Carousel = ({ type }: CarouselProps) => {
       className="-mt-16"
       onScroll={(e) => (e.currentTarget.style.marginInlineStart = "0")}
     >
-      <h3 className="ms-page-offset z-10  text-2xl font-heading mbe-4">
+      <h3 className="ms-page-offset z-40 relative text-2xl font-heading mbe-4">
         {current.title}
       </h3>
       <CardsList fn={current.fn} queryKey={current.queryKey} />

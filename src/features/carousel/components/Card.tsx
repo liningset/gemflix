@@ -7,7 +7,7 @@ const Card = ({ data }: CardProps) => {
 
   return (
     <article className="min-w-fit group flex flex-col relative">
-      <div className="rounded-lg overflow-hidden">
+      <div className="rounded-lg overflow-hidden w-[185px] aspect-1/1.5 bg-background-500">
         <img src={constructImgUrl("w185", poster_path)} alt="movie poster" />
       </div>
       <HoveredCard
