@@ -10,7 +10,10 @@ const TrailerSection = () => {
     useEmbeddedPlayer();
 
   return (
-    <section className="relative min-h-screen bg-black flex items-center justify-center">
+    <section
+      id="trailer-section"
+      className="relative min-h-screen bg-black flex items-center justify-center"
+    >
       {trailer && (
         <TrailerPlayer
           embedKey={trailer?.key}
