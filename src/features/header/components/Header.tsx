@@ -1,15 +1,15 @@
 import logo from "@/assets/gemflix-logo.svg";
 import { Link } from "react-router";
-import Nav from "./Nav";
+import EndNav from "./EndNav";
 import useAppSelector from "@/hooks/useAppSelector";
 import { cn } from "@/libs/utils";
 import useGradientObserver from "../hooks/useGradientObserver";
+import MiddleNav from "./MiddleNav";
 
 const Header = () => {
   const isAuthenticated = useAppSelector(
     (store) => store.auth.authState === "authenticated",
   );
-
   const { showGradient } = useGradientObserver();
 
   return (
@@ -19,11 +19,12 @@ const Header = () => {
         !showGradient && "bg-background-900",
       )}
     >
-      <div className="w-page-width py-4 flex flex-wrap items-center">
+      <div className="w-page-width py-4 flex flex-wrap justify-between items-center">
         <Link to="/">
           <img src={logo} alt="Gemflix logo" className="w-35" />
         </Link>
-        {isAuthenticated && <Nav />}
+        {isAuthenticated && <MiddleNav />}
+        {isAuthenticated && <EndNav />}
       </div>
     </header>
   );

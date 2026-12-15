@@ -21,6 +21,12 @@
   --color-background-700-op: rgba(60, 65, 77, 0.6);
   --color-background-500-op: rgba(80, 87, 104, 0.6);
 
+  --color-movie-accent: #e50914;
+  --color-tv-accent: #e58909;
+
+  --color-movie-accent-op: rgba(229, 9, 20, 0.6);
+  --color-tv-accent-op: rgba(229, 137, 9, 0.6);
+
   --color-accent-red-900: #e50914;
   --color-accent-red-500: #e2323b;
   --color-heading: #f4f4f4;
