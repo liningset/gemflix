@@ -1,12 +1,12 @@
 import { cn, constructImgUrl } from "@/libs/utils";
 import { ArrowRight } from "lucide-react";
-import type { HoveredCardProps } from "../types";
+import type { HoveredMovieProps } from "../types";
 
-const HoveredCard = ({ poster_path, title, overview }: HoveredCardProps) => {
+const HoveredMovie = ({ poster_path, title, overview }: HoveredMovieProps) => {
   return (
     <div
       className={cn(
-        "absolute left-1/2 top-0 z-10 hover:z-50 -translate-x-1/2",
+        "absolute left-1/2 top-0 z-10 hover:z-40 -translate-x-1/2",
         `shadow-card shadow-black-op origin-top rounded-lg overflow-hidden ease-in-out transition-all duration-100 flex-col gap-2 bg-heading text-background-900 w-[calc(var(--container-card-poster)*1.25)] scale-110`,
         "opacity-0 scale-75",
         "group-hover:flex group-hover:opacity-100 group-hover:scale-100 group-hover:-top-2",
@@ -34,4 +34,4 @@ const HoveredCard = ({ poster_path, title, overview }: HoveredCardProps) => {
   );
 };
 
-export default HoveredCard;
+export default HoveredMovie;
