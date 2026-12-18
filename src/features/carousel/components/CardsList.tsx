@@ -1,4 +1,4 @@
-import type { CardsListProps } from "../types";
+import type { ApiResponseData, CardsListProps } from "../types";
 import Card from "./Card";
 import ScrollButton from "./ScrollButton";
 import useScrollObserver from "../hooks/useScrollObserver";
@@ -26,8 +26,8 @@ const CardsList = ({ fn, queryKey }: CardsListProps) => {
   const uniqueResults = [
     ...new Map(
       data?.pages
-        .flatMap((page) => page.results)
-        .map((result) => [result.id, result]),
+        .flatMap<ApiResponseData["results"][number]>((page) => page.results)
+        .map((result) => [result.id, result] as const),
     ).values(),
   ];
 

@@ -7,9 +7,7 @@ const BrowsePage = () => {
       <TrailerSection />
       <div className="flex flex-col gap-8 -mbs-24 relative">
         <Carousel type="trending" />
-        <Carousel type="nowPlaying" />
         <Carousel type="popular" />
-        <Carousel type="topRated" />
         <Carousel type="upcoming" />
       </div>
     </main>

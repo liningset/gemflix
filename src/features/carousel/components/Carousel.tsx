@@ -4,6 +4,7 @@ import CardsList from "./CardsList";
 
 const Carousel = ({ type }: CarouselProps) => {
   const current = movieListTypes[type];
+
   return (
     <div
       className="-mt-16"

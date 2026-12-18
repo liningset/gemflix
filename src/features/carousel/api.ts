@@ -1,11 +1,20 @@
 import { tmdb } from "@/libs/tmdb";
+import type { PersonWithMediaType, TrendingResults } from "tmdb-ts";
 
-export const getNowPlayingMovies = async (page = 1) => {
-  return await tmdb.movies.nowPlaying({ page });
-};
+export const getTrending = async (page = 1) => {
+  const data = await tmdb.trending.trending("all", "week", { page });
 
-export const getTopRatedMovies = async (page = 1) => {
-  return await tmdb.movies.topRated({ page });
+  const isNotPerson = (
+    result: TrendingResults<"all">["results"][number],
+  ): result is Exclude<
+    TrendingResults<"all">["results"][number],
+    PersonWithMediaType
+  > => result.media_type !== "person";
+
+  return {
+    ...data,
+    results: data.results.filter(isNotPerson),
+  };
 };
 
 export const getPopularMovies = async (page = 1) => {
@@ -16,6 +25,10 @@ export const getUpcomingMovies = async (page = 1) => {
   return await tmdb.movies.upcoming({ page });
 };
 
-export const getTrendingMovies = async (page = 1) => {
-  return tmdb.trending.trending("movie", "week", { page });
+export const getPopularShows = async (page = 1) => {
+  return tmdb.tvShows.popular({ page });
+};
+
+export const getAiringTodayShows = async (page = 1) => {
+  return tmdb.tvShows.airingToday({ page });
 };

@@ -2,37 +2,35 @@ import type { QueryKey } from "@tanstack/react-query";
 import type { RefObject } from "react";
 import type {
   Movie,
-  MoviesPlayingNow,
+  MovieWithMediaType,
   PopularMovies,
-  TopRatedMovies,
-  TrendingResults,
+  TV,
+  TVWithMediaType,
   UpcomingMovies,
 } from "tmdb-ts";
+import type { getTrending } from "./api";
 
 export type CarouselProps = {
-  type: "popular" | "upcoming" | "nowPlaying" | "trending" | "topRated";
+  type: "popular" | "upcoming" | "trending";
 };
 
 export type ApiResponseData =
   | PopularMovies
   | UpcomingMovies
-  | MoviesPlayingNow
-  | TrendingResults<"movie">
-  | TopRatedMovies;
+  | Awaited<ReturnType<typeof getTrending>>;
 
 export type Fn = (page: number) => Promise<ApiResponseData>;
-// export type QueryKey = string[];
-
 export type CardsListProps = { fn: Fn; queryKey: QueryKey };
 
 export type CardProps = {
-  data: Movie;
+  data: Movie | MovieWithMediaType | TVWithMediaType;
 };
 
-export type HoveredCardProps = Pick<
+export type HoveredMovieProps = Pick<
   Movie,
-  "poster_path" | "title" | "overview"
+  "poster_path" | "overview" | "title"
 >;
+export type HoveredTvShowProps = Pick<TV, "poster_path" | "overview" | "name">;
 
 export type ScrollButtonProps = {
   direction: "left" | "right";
