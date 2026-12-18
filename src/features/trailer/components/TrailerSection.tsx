@@ -5,7 +5,7 @@ import TrailerFallback from "./TrailerFallback";
 import TrailerPlayer from "./TrailerPlayer";
 
 const TrailerSection = () => {
-  const { movie, trailer } = usePromotedMovie();
+  const { movie, trailer, backdrop, logo } = usePromotedMovie();
   const { iframeRef, muted, started, toggleMute, onIframeLoaded } =
     useEmbeddedPlayer();
 
@@ -21,9 +21,14 @@ const TrailerSection = () => {
           onIframeLoaded={onIframeLoaded}
         />
       )}
-      {!started && <TrailerFallback id={movie?.id} />}
+      {!started && (
+        <TrailerFallback
+          backdrop_path={movie?.backdrop_path ?? backdrop?.file_path}
+        />
+      )}
       {movie && (
         <Info
+          logo_path={logo?.file_path}
           title={movie?.title}
           overview={movie?.overview}
           toggleMute={toggleMute}

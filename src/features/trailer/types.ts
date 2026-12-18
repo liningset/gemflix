@@ -1,4 +1,5 @@
 export type InfoProps = {
+  logo_path: string | undefined;
   title: string;
   overview: string;
   toggleMute: () => void;
@@ -6,7 +7,7 @@ export type InfoProps = {
   started: boolean;
 };
 
-export type TrailerFallbackProps = { id: number | undefined };
+export type TrailerFallbackProps = { backdrop_path: string | undefined };
 
 export type TrailerPlayerProps = {
   embedKey: string;
