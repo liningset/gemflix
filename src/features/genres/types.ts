@@ -9,4 +9,11 @@ export type GenreGridProps<T extends GenresFor> = {
   config: GenreConfig<T>;
 };
 
-export type GenreCellProps = { genre: Genre };
+export type GenreCellProps = { genre: Genre & { image: string } };
+
+export type GridSwitchProps<T extends GenresFor> = {
+  activeConfig: GenreConfig<T>;
+  setActiveConfig: React.Dispatch<React.SetStateAction<GenreConfig<T>>>;
+};
+
+export type GenreWithImage = Genre & { image: string };
