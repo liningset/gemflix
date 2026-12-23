@@ -3,7 +3,7 @@ import type { GenreCellProps } from "../types";
 
 const GenreCell = ({ genre }: GenreCellProps) => {
   return (
-    <div className="flex cursor-pointer relative items-center group text-sm sm:text-base overflow-hidden justify-center text-center hover:bg-gray-600 duration-200 bg-gray-400 rounded-md aspect-video">
+    <div className="flex cursor-pointer relative items-center w-full h-full group text-sm sm:text-base overflow-hidden justify-center text-center duration-200 bg-background-700 rounded-md aspect-video">
       <img
         className=" w-full h-full group-hover:w-[110%] group-hover:h-[110%] duration-200 object-cover"
         src={constructImgUrl("w500", genre.image)}

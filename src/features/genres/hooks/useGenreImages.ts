@@ -1,19 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
-import type { GenreConfig, GenresFor, GenreWithImage } from "../types";
+import type {
+  GenreConfig,
+  GenresAction,
+  GenresFor,
+  GenresState,
+} from "../types";
 import { useEffect, useMemo, useReducer } from "react";
 import type { Genre, MovieDiscoverResult, TvShowDiscoverResult } from "tmdb-ts";
 import { getMoviesOfGenre, getTvShowsOfGenre } from "../api";
 
-type Action =
-  | { type: "RESET"; mediaType: string }
-  | { type: "ASSIGN"; genres: GenreWithImage[] };
-
-type State = {
-  mediaType: string;
-  genres: GenreWithImage[];
-};
-
-const reducer = (state: State, action: Action) => {
+const reducer = (state: GenresState, action: GenresAction) => {
   if (action.type === "RESET") {
     return { mediaType: action.mediaType, genres: [] };
   }

@@ -17,3 +17,17 @@ export type GridSwitchProps<T extends GenresFor> = {
 };
 
 export type GenreWithImage = Genre & { image: string };
+
+export type GenresAction =
+  | { type: "RESET"; mediaType: string }
+  | { type: "ASSIGN"; genres: GenreWithImage[] };
+
+export type GenresState = {
+  mediaType: string;
+  genres: GenreWithImage[];
+};
+
+export type ShowAllButtonProps = {
+  collapsed: boolean;
+  setCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
+};
