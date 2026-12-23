@@ -10,12 +10,12 @@ const BrowsePage = () => {
       <div className="flex flex-col gap-8 -mbs-24 relative">
         <Carousel type="trending" />
         <GenreSection />
-        <div id="movies">
+        <div id="movies" className="scroll-mt-40">
           <Carousel type="popular" />
           <TopTenSection type="movies" />
           <Carousel type="upcoming" />
         </div>
-        <div id="tv-shows">
+        <div id="tv-shows" className="scroll-mt-40">
           <Carousel type="popular" />
           <TopTenSection type="tvShows" />
           <Carousel type="upcoming" />
